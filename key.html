@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ativação</title>
+   <link rel="stylesheet" href="./style/key.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Tela de Ativação -->
+        <div id="activation-screen" class="screen active">
+            <div class="card">
+                <h1>Ativação do Sistema</h1>
+                <p>Insira a chave de ativação para continuar</p>
+                
+                <form id="activation-form">
+                    <div class="form-group">
+                        <label for="activation-key">Chave de Ativação:</label>
+                        <input type="password" id="activation-key" required 
+                               placeholder="Digite a chave de ativação">
+                    </div>
+                    <div style="display: flex;">   
+                        <button type="submit" class="btn-primary">Ativar Sistema</button>
+                        <button type="button" class="btn-primary" onclick="tela('index')">Sair</button>
+                 </div>
+                  
+                </form>
+                
+                <div id="activation-message" class="message"></div>
+            </div>
+        </div>
+
+        <!-- Tela de Registro -->
+        <div id="registration-screen" class="screen">
+            <div class="card">
+                <h1>Registro de Usuário</h1>
+                
+                <form id="registration-form">
+                    <div class="form-group">
+                        <label class="form-label required">Nome</label>
+                        <input type="text" class="form-input" id="name-user" placeholder="Digite o nome completo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Email</label>
+                        <input type="email" class="form-input" id="user-email" placeholder="email@empresa.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Apelido</label>
+                        <input type="text" class="form-input" id="user-lastName" placeholder="Ex: Kossa" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Usuario</label>
+                        <input type="text" class="form-input" id="user-name" placeholder="Ex: GSInfo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Permissão</label>
+                        <select class="form-input" id="user-role" required>
+                            <option value="">Selecione...</option>
+                            <option value="ADMIN">Administrador</option>
+                            <option value="USER">User</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Senha</label>
+                        <input type="password" class="form-input" id="user-password" placeholder="Senha" required>
+                        <label for="password">Confirmar senha</label>
+                        <input type="password" id="confirm-password" required />
+                    </div>
+               
+                
+                
+
+                    <div style="display: flex;">
+                    <button type="submit" class="btn-primary">Registrar Usuário</button>
+                    <button type="button" id="back-to-activation" class="btn-primary">Voltar</button>
+                    <button type="button" class="btn-primary" onclick="tela('index')">Sair</button>
+                    </div>
+                </form>
+                
+                <div id="registration-message" class="message"></div>
+            </div>
+        </div>
+    </div>
+    <script src="../src/key.js"></script>
+   <script src="../src/utility.js"></script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Perfil & Configurações</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="./style/perfil.css">
+</head>
+<body>
+    <div class="profile-container">
+        <!-- Header -->
+        <header class="profile-header">
+            <button class="back-button"  onclick="tela('dashboard')">
+                <i class="fas fa-arrow-left"></i>
+                Voltar
+            </button>
+            <h1 class="header-title">Perfil & Configurações</h1>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <!-- Layout Principal -->
+        <div class="profile-layout">
+            <!-- Sidebar -->
+            <aside class="profile-sidebar">
+                <!-- Card de Perfil -->
+                <div class="profile-card fade-in">
+                    <div class="profile-avatar">
+                        <img src="/icon/icon/iconGSInfo.png" 
+                             alt="Foto de perfil" 
+                             class="avatar-image">
+                        <button class="avatar-edit" id="editAvatarBtn">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <h2 class="profile-name">Carlos Silva</h2>
+                    <p class="profile-role">Administrador do Sistema</p>
+                    <span class="profile-badge">Usuário Master</span>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Usuários</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">142</div>
+                            <div class="stat-label">Projetos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">89%</div>
+                            <div class="stat-label">Sucesso</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ações Rápidas -->
+                <div class="quick-actions fade-in">
+                    <h3 class="actions-title">
+                        <i class="fas fa-bolt"></i>
+                        Ações Rápidas
+                    </h3>
+                    <div class="actions-list">
+                        <button class="action-button" id="quickCreateUser">
+                            <i class="fas fa-user-plus"></i>
+                            Criar Usuário
+                        </button>
+                        <button class="action-button" id="quickChangePassword">
+                            <i class="fas fa-key"></i>
+                            Alterar Senha
+                        </button>
+                        <button class="action-button" id="quickEditProfile">
+                            <i class="fas fa-edit"></i>
+                            Editar Perfil
+                        </button>
+                        <button class="action-button" id="quickExportData">
+                            <i class="fas fa-download"></i>
+                            Exportar Dados
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Conteúdo Principal -->
+            <main class="profile-content">
+                <!-- Tabs de Navegação -->
+                <div class="profile-tabs">
+                    <button class="tab-button active" data-tab="profile">
+                        <i class="fas fa-user"></i>
+                        Meu Perfil
+                    </button>
+                    <button class="tab-button" data-tab="users">
+                        <i class="fas fa-users"></i>
+                        Gerenciar Usuários
+                    </button>
+                    <button class="tab-button" data-tab="password">
+                        <i class="fas fa-lock"></i>
+                        Alterar Senha
+                    </button>
+                    <button class="tab-button" data-tab="security">
+                        <i class="fas fa-shield-alt"></i>
+                        Segurança
+                    </button>
+                </div>
+
+                <!-- Seção: Meu Perfil -->
+                <section class="content-section fade-in" id="profile-tab">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <i class="fas fa-id-card"></i>
+                            Informações do Perfil
+                        </h3>
+                        <button class="section-action" id="editProfileBtn">
+                            <i class="fas fa-edit"></i>
+                            Editar Perfil
+                        </button>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Nome </label>
+                            <div class="form-input" style="background: transparent; border: none; padding-left: 0;" >
+                            
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <div class="form-input" style="background: transparent; border: none; padding-left: 0;">
+                                
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Apelido</label>
+                            <div class="form-input" style="background: transparent; border: none; padding-left: 0;">
+                          
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">UserName</label>
+                            <div class="form-input" style="background: transparent; border: none; padding-left: 0;">
+                               
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Nivel</label>
+                            <div class="form-input" style="background: transparent; border: none; padding-left: 0;">
+                                
+                            </div>
+                        </div>
+                       
+                    </div>
+                </section>
+
+                <!-- Seção: Gerenciar Usuários (inicialmente escondida) -->
+                <section class="content-section" id="users-tab" style="display: none;">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <i class="fas fa-users-cog"></i>
+                            Gerenciamento de Usuários
+                        </h3>
+                        <button class="section-action" id="createUserBtn">
+                            <i class="fas fa-user-plus"></i>
+                            Novo Usuário
+                        </button>
+                    </div>
+                    
+                    <div class="users-list">
+                        <!-- Usuário 1 -->
+                        <div class="user-item">
+                            <div class="user-avatar">CS</div>
+                            <div class="user-info">
+                                <div class="user-name">Carlos Silva</div>
+                                <div class="user-email">carlos.silva@empresa.com</div>
+                            </div>
+                            <span class="user-role">Admin</span>
+                            <div class="user-actions">
+                                <button class="user-action-btn" title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="user-action-btn delete" title="Remover">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Usuário 2 -->
+                        <div class="user-item">
+                            <div class="user-avatar">AS</div>
+                            <div class="user-info">
+                                <div class="user-name">Ana Souza</div>
+                                <div class="user-email">ana.souza@empresa.com</div>
+                            </div>
+                            <span class="user-role" style="background-color: var(--secondary-color);">Gerente</span>
+                            <div class="user-actions">
+                                <button class="user-action-btn" title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="user-action-btn delete" title="Remover">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Usuário 3 -->
+                        <div class="user-item">
+                            <div class="user-avatar">PM</div>
+                            <div class="user-info">
+                                <div class="user-name">Pedro Mendes</div>
+                                <div class="user-email">pedro.mendes@empresa.com</div>
+                            </div>
+                            <span class="user-role" style="background-color: var(--info-color);">Desenvolvedor</span>
+                            <div class="user-actions">
+                                <button class="user-action-btn" title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="user-action-btn delete" title="Remover">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Seção: Alterar Senha (inicialmente escondida) -->
+                <section class="content-section" id="password-tab" style="display: none;">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <i class="fas fa-key"></i>
+                            Alterar Senha
+                        </h3>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label required">Senha Atual</label>
+                            <input type="password" class="form-input" id="currentPassword" placeholder="Digite sua senha atual">
+                            <div class="form-error" id="currentPasswordError">Senha atual incorreta</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required">Nova Senha</label>
+                            <input type="password" class="form-input" id="newPassword" placeholder="Digite a nova senha">
+                            <div class="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-fill" id="strengthFill"></div>
+                                </div>
+                                <div class="strength-text" id="strengthText">Digite sua senha</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required">Confirmar Senha</label>
+                            <input type="password" class="form-input" id="confirmPassword" placeholder="Confirme a nova senha">
+                            <div class="form-error" id="confirmPasswordError">As senhas não coincidem</div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <div class="form-hint">
+                                <i class="fas fa-info-circle"></i>
+                                A senha deve conter pelo menos 8 caracteres, incluindo letras maiúsculas, minúsculas, números e caracteres especiais.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" id="cancelPassword">
+                            Cancelar
+                        </button>
+                        <button class="btn btn-primary" id="savePassword">
+                            <i class="fas fa-save"></i>
+                            Salvar Nova Senha
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Seção: Segurança (inicialmente escondida) -->
+                <section class="content-section" id="security-tab" style="display: none;">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <i class="fas fa-shield-alt"></i>
+                            Configurações de Segurança
+                        </h3>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Autenticação em Dois Fatores</label>
+                            <div class="form-hint">Adicione uma camada extra de segurança</div>
+                        </div>
+                        <div class="form-group" style="align-items: center; justify-content: flex-end;">
+                            <label class="toggle-switch" style="margin-left: auto;">
+                                <input type="checkbox" id="twoFactorToggle">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Sessões Ativas</label>
+                            <div class="form-hint">Dispositivos conectados atualmente</div>
+                        </div>
+                        <div class="form-group" style="align-items: center; justify-content: flex-end;">
+                            <button class="btn btn-secondary" style="padding: 0.5rem 1rem;">
+                                <i class="fas fa-desktop"></i>
+                                3 dispositivos
+                            </button>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label class="form-label">Histórico de Login</label>
+                            <div class="form-hint">Últimos acessos à sua conta</div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <div style="background-color: var(--surface-color); padding: 1rem; border-radius: var(--radius);">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="font-size: 0.875rem;">Chrome - Windows</span>
+                                    <span style="font-size: 0.75rem; color: var(--text-secondary);">Hoje, 14:30</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="font-size: 0.875rem;">Safari - iPhone</span>
+                                    <span style="font-size: 0.75rem; color: var(--text-secondary);">Ontem, 09:15</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal: Criar Usuário -->
+    <div class="modal-overlay" id="createUserModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Criar Novo Usuário</h3>
+                <button class="modal-close" id="closeCreateUserModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="createUserForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label required">Nome</label>
+                        <input type="text" class="form-input" id="name-user" placeholder="Digite o nome completo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Email</label>
+                        <input type="email" class="form-input" id="user-email" placeholder="email@empresa.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Apelido</label>
+                        <input type="text" class="form-input" id="user-lastName" placeholder="Ex: Kossa" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Usuario</label>
+                        <input type="text" class="form-input" id="user-name" placeholder="Ex: GSInfo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Permissão</label>
+                        <select class="form-input" id="user-role" required>
+                            <option value="">Selecione...</option>
+                            <option value="ADMIN">Administrador</option>
+                            <option value="USER">User</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Senha</label>
+                        <input type="password" class="form-input" id="user-password" placeholder="Senha" required>
+                        <div class="form-hint">Senha</div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons" style="margin-top: 2rem;">
+                    <button type="button" class="btn btn-secondary" id="cancelCreateUser">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i>
+                        Criar Usuário
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Editar Avatar -->
+    <div class="modal-overlay" id="editAvatarModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Alterar Foto de Perfil</h3>
+                <button class="modal-close" id="closeEditAvatarModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div style="text-align: center; padding: 1rem 0;">
+                <div style="width: 150px; height: 150px; margin: 0 auto 1.5rem; position: relative;">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400&q=80" 
+                         alt="Foto de perfil" 
+                         style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                </div>
+                <div style="margin-bottom: 2rem;">
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">Formatos suportados: JPG, PNG, GIF (Máx. 5MB)</p>
+                    <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 300px; margin: 0 auto;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem; background-color: var(--primary-color); color: white; border-radius: var(--radius); cursor: pointer; justify-content: center; transition: var(--transition);">
+                            <i class="fas fa-upload"></i>
+                            Escolher Arquivo
+                            <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+                        </label>
+                        <button class="btn btn-secondary" id="useDefaultAvatar">
+                            <i class="fas fa-user-circle"></i>
+                            Usar Avatar Padrão
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="action-buttons" style="margin-top: 1rem;">
+                <button type="button" class="btn btn-secondary" id="cancelEditAvatar">
+                    Cancelar
+                </button>
+                <button type="button" class="btn btn-primary" id="saveAvatar">
+                    <i class="fas fa-save"></i>
+                    Salvar Alterações
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./src/perfil.js"></script>
+    <script src="./app.js"></script>
+     <script src="./src/utility.js"></script>
+</body>
+</html>

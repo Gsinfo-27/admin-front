@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Clientes</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="./style/clientes.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1><i class="fas fa-users-cog"></i> Gestão de Clientes</h1>
+                <p>Gerencie todos os seus clientes em um só lugar</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-box">
+                    <h3 id="total-clients">0</h3>
+                    <p>Total de Clientes</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="active-clients">0</h3>
+                    <p>Clientes Ativos</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="admin-clients">0</h3>
+                    <p>Administradores</p>
+                </div>
+
+                 <div class="stat-box"  onclick="tela('dashboard')">
+                    
+                         <p>Voltar</p>
+                   
+                    <i class="fas fa-arrow-left" id="admin-clients"></i>
+                   
+                </div>
+                
+            </div>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Pesquisar por nome, username, documento...">
+            </div>
+            <div class="filters">
+                <select id="roleFilter" class="filter-select">
+                    <option value="all">Todos os Cargos</option>
+                    <option value="ADMIN">Administrador</option>
+                    <option value="CAIXA">Caixa</option>
+                </select>
+                <select id="statusFilter" class="filter-select">
+                    <option value="all">Todos os Status</option>
+                    <option value="active">Ativos</option>
+                    <option value="inactive">Inativos</option>
+                </select>
+                <select id="genderFilter" class="filter-select">
+                    <option value="all">Todos os Gêneros</option>
+                    <option value="M">Masculino</option>
+                    <option value="F">Feminino</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Carregando dados dos clientes...</p>
+            </div>
+            <table id="clientsTable" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Username</th>
+                        <th>Documento</th>
+                        <th>Cargo</th>
+                        <th>Contacto</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Dados serão inseridos via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Sistema de Gestão de Clientes &copy; GSInfo</p>
+        </footer>
+    </div>
+
+    <!-- Modal de Detalhes -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Detalhes do Cliente</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Conteúdo do modal será inserido via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="./src/clientes.js"></script>
+   <script src="./src/utility.js"></script>
+</body>
+</html>

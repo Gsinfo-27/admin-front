@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dashboard Empresarial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="./style/main.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="company-info">
+                    <h2>Dashboard Pro</h2>
+                    <p>Sistema Empresarial</p>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-boxes"></i>
+                    <span class="nav-label">Aplicativos</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span class="nav-label">Análises</span>
+                </a>
+                <a href="#" class="nav-item" onclick="tela('perfil')">
+                    <i class="fas fa-users"></i>
+                    <span class="nav-label">Usuários</span>
+                </a>
+                <a href="#" class="nav-item" onclick="tela('clientes')">
+                    <i class="fas fa-users"></i>
+                    <span class="nav-label">Clientes</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span class="nav-label">Configurações</span>
+                </a>
+                <a href="#" class="nav-item"onclick="tela('chaves')">
+                    <i class="fas fa-shield-alt"></i>
+                    <span class="nav-label">Segurança</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span class="nav-label">Relatórios</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span class="nav-label">Ajuda</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">GS</div>
+                    <div class="user-info">
+                        <h4>Gestor Silva</h4>
+                        <p>Administrador</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Dashboard</h1>
+                </div>
+
+                <div class="header-actions">
+                    <!-- Tema Único - Full Dark ou Full Light -->
+                    <button class="theme-toggle" id="themeToggle" title="Alternar tema">
+                        <i class="fas fa-moon"></i>
+                    </button>
+
+                    <button class="notification-btn" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-avatar">GS</div>
+                        <div class="user-dropdown-info">
+                            <h4>Gestor Silva</h4>
+                            <p>Administrador</p>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card fade-in">
+                        <div class="stat-header">
+                            <div class="stat-title">Total de Aplicativos</div>
+                            <div class="stat-icon">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">142</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+12% este mês</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card success fade-in">
+                        <div class="stat-header">
+                            <div class="stat-title">Aplicativos Ativos</div>
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">128</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>90% disponíveis</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card warning fade-in">
+                        <div class="stat-header">
+                            <div class="stat-title">Em Manutenção</div>
+                            <div class="stat-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">8</div>
+                        <div class="stat-change negative">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>2 críticos</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card danger fade-in">
+                        <div class="stat-header">
+                            <div class="stat-title">Com Problemas</div>
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">6</div>
+                        <div class="stat-change negative">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>Atenção necessária</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Grid -->
+                <div class="main-grid">
+                    <!-- Applications Section -->
+                    <section class="applications-section">
+                        <div class="section-header">
+                            <h2 class="section-title">Aplicativos Recentes</h2>
+                            <div class="section-actions">
+                                <button class="btn btn-secondary">
+                                    <i class="fas fa-filter"></i>
+                                    Filtrar
+                                </button>
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-plus"></i>
+                                    Novo App
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="applications-grid">
+                            <div class="app-card">
+                                <div class="app-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="app-name">E-commerce</div>
+                                <div class="app-status">
+                                    <span class="status-indicator">
+                                        <span class="status-dot online"></span>
+                                        Online
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="app-card">
+                                <div class="app-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <div class="app-name">Analytics</div>
+                                <div class="app-status">
+                                    <span class="status-indicator">
+                                        <span class="status-dot online"></span>
+                                        Online
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="app-card">
+                                <div class="app-icon">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <div class="app-name">Chat</div>
+                                <div class="app-status">
+                                    <span class="status-indicator">
+                                        <span class="status-dot warning"></span>
+                                        Latência
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="app-card">
+                                <div class="app-icon">
+                                    <i class="fas fa-file-invoice"></i>
+                                </div>
+                                <div class="app-name">Financeiro</div>
+                                <div class="app-status">
+                                    <span class="status-indicator">
+                                        <span class="status-dot online"></span>
+                                        Online
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="app-card">
+                                <div class="app-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="app-name">RH</div>
+                                <div class="app-status">
+                                    <span class="status-indicator">
+                                        <span class="status-dot offline"></span>
+                                        Offline
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="app-card">
+                                <div class="app-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <div class="app-name">Agenda</div>
+                                <div class="app-status">
+                                    <span class="status-indicator">
+                                        <span class="status-dot online"></span>
+                                        Online
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Right Sidebar -->
+                    <div class="right-sidebar">
+                        <!-- Activity Feed -->
+                        <div class="activity-card">
+                            <div class="section-header">
+                                <h2 class="section-title">Atividade Recente</h2>
+                            </div>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <div class="activity-text">Novo usuário "João Silva" foi adicionado</div>
+                                        <div class="activity-time">Há 5 minutos</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-redo"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <div class="activity-text">Aplicativo "E-commerce" atualizado para v2.5</div>
+                                        <div class="activity-time">Há 1 hora</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <div class="activity-text">Alerta: Alto uso de CPU no servidor principal</div>
+                                        <div class="activity-time">Há 3 horas</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <div class="activity-text">Relatório mensal gerado automaticamente</div>
+                                        <div class="activity-time">Hoje às 08:00</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- System Status -->
+                        <div class="system-status-card">
+                            <div class="section-header">
+                                <h2 class="section-title">Status do Sistema</h2>
+                            </div>
+                            <div class="status-list">
+                                <div class="status-item">
+                                    <div class="status-info">
+                                        <span class="status-dot-large online"></span>
+                                        <span class="status-name">Servidor Web</span>
+                                    </div>
+                                    <span class="status-value">100%</span>
+                                </div>
+                                <div class="status-item">
+                                    <div class="status-info">
+                                        <span class="status-dot-large online"></span>
+                                        <span class="status-name">Banco de Dados</span>
+                                    </div>
+                                    <span class="status-value">98%</span>
+                                </div>
+                                <div class="status-item">
+                                    <div class="status-info">
+                                        <span class="status-dot-large warning"></span>
+                                        <span class="status-name">Rede</span>
+                                    </div>
+                                    <span class="status-value">85%</span>
+                                </div>
+                                <div class="status-item">
+                                    <div class="status-info">
+                                        <span class="status-dot-large online"></span>
+                                        <span class="status-name">Storage</span>
+                                    </div>
+                                    <span class="status-value">92%</span>
+                                </div>
+                                <div class="status-item">
+                                    <div class="status-info">
+                                        <span class="status-dot-large online"></span>
+                                        <span class="status-name">Backup</span>
+                                    </div>
+                                    <span class="status-value">100%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+   <script src="./app.js"></script>
+   <script src="./src/main.js"></script>
+    <script src="./src/utility.js"></script>
+</body>
+</html>

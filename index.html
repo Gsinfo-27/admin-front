@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GSInfo | Portal Executivo</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style/login.css">
+    <link rel="stylesheet" href="./style/auth.css">
+  </head>
+  <body>
+
+    <!-- Efeito de Partículas -->
+    <canvas id="particles" class="particles"></canvas>
+
+    <!-- Efeitos de Luz -->
+    <div class="light-effect light-1"></div>
+    <div class="light-effect light-2"></div>
+    
+    <!-- Container Principal -->
+    <main class="executive-portal">
+      <div id="spiner"></div>
+      <!-- Logo Holográfico -->
+      <div class="holographic-logo">
+        <div class="logo-sphere">GS</div>
+      </div>
+
+
+      <!-- Cabeçalho -->
+      <header class="portal-header">
+        <h1>GSInfo</h1>
+        <p class="portal-subtitle">PORTAL EXECUTIVO</p>
+      </header>
+
+      <!-- Formulário -->
+      <form id="login-form" novalidate>
+        <div class="input-field">
+          <input type="text" id="username" required />
+          <label for="username">Usuário</label>
+        </div>
+
+        <div class="input-field">
+           <label for="password">Senha</label>
+          <input type="password" id="password" required />
+         
+         
+        </div>
+
+       
+        <div class="btn-container">
+         <button type="submit" class="portal-btn btn-login" id="login-btn">
+            <i class="fas fa-key"></i> ACESSO SEGURO
+        </button>
+          <button type="button" class="portal-btn btn-fechar" id="fechar">
+            <i class="fas fa-power-off"></i> ENCERRAR SESSÃO
+          </button>
+        </div>
+      </form>
+
+      <!-- Rodapé -->
+      <footer class="portal-footer">
+        <span id="info"></span>
+        <a href="#" class="forgot-password">Esqueceu sua senha?</a>
+        <button  class="forgot-password" onclick="tela('key')">Criar conta</button>
+      </footer>
+    </main>
+
+    <!-- Inclua sua classe AuthService primeiro -->
+    <script src="./src/auth.js"></script>
+    <script src="./src/login.js"></script>
+    <script src="./app.js"></script>
+    <script src="./src/utility.js"></script>
+  </body>
+</html>
